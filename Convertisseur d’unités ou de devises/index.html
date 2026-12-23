@@ -9,8 +9,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>Unit Converter</h1>
-        
+        <h1>Unit Converter</h1>        
         <div class="converter-container">
             <div class="converter-header">
                 <select id="converter-type">
@@ -24,38 +23,29 @@
                     <option value="time">Time</option>
                 </select>
             </div>
-            
             <div class="converter-body">
                 <div class="input-group">
                     <input type="number" id="input-value" placeholder="Enter value">
                     <select id="input-unit"></select>
                 </div>
-                
                 <div class="swap-btn">
                     <button id="swap-units"><i class="fas fa-exchange-alt"></i></button>
-                </div>
-                
+                </div>                
                 <div class="input-group">
                     <input type="number" id="output-value" readonly>
                     <select id="output-unit"></select>
                 </div>
-            </div>
-            
+            </div>            
             <div class="converter-footer">
                 <button id="convert-btn">Convert</button>
                 <button id="reset-btn">Reset</button>
             </div>
         </div>
-        
-        <!-- Copyright Footer -->
         <div class="copyright-footer">
             <p>&copy; 2025 Ramazan Çetinkaya. All Rights Reserved.</p>
         </div>
-        
-        <!-- Toast Notification -->
         <div id="toast" class="toast"></div>
     </div>
-
   <script src="script.js"></script>
 </body>
 </html>
