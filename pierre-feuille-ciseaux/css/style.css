@@ -1,0 +1,210 @@
+/* Warm palette inspired by the supplied colour reference:
+   Smooth Stone · Screed Grey · Piano Keys · Topaz Mountain · Black Slug
+*/
+:root {
+  --smooth-stone: #c9c1b5;
+  --screed-grey: #998d8b;
+  --piano-keys: #f1eadb;
+  --topaz-mountain: #a66e3b;
+  --black-slug: #38271f;
+
+  --panel-mid: #74523f;
+  --text: #fffaf0;
+  --soft-text: rgba(255, 250, 240, .9);
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(201, 193, 181, .72), transparent 34%),
+    radial-gradient(ellipse at 92% 88%, rgba(166, 110, 59, .19), transparent 33%),
+    var(--piano-keys);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button { font: inherit; }
+
+.game-card {
+  width: min(950px, 100%);
+  min-height: 675px;
+  padding: 78px 32px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 250, 240, .42);
+  border-radius: 29px;
+  background: linear-gradient(112deg,
+    var(--black-slug) 0%,
+    var(--panel-mid) 53%,
+    var(--screed-grey) 100%);
+  box-shadow:
+    0 22px 55px rgba(56, 39, 31, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.35rem, 5.2vw, 3.45rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  text-shadow: 0 3px 6px rgba(30, 18, 12, .2);
+}
+
+.choices {
+  width: min(440px, 100%);
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.choice-button {
+  width: 112px;
+  height: 125px;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease, opacity .18s ease;
+}
+
+.choice-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px rgba(35, 23, 17, .2));
+  transition: transform .18s ease;
+}
+
+.choice-button:hover:not(:disabled) {
+  transform: translateY(-5px);
+  background: rgba(241, 234, 219, .11);
+}
+
+.choice-button:hover:not(:disabled) img { transform: scale(1.07); }
+
+.choice-button:active:not(:disabled) { transform: translateY(-1px) scale(.98); }
+
+.choice-button:focus-visible,
+.play-again:focus-visible {
+  outline: 3px solid var(--piano-keys);
+  outline-offset: 5px;
+}
+
+.choice-button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.round-info,
+.choice-result,
+.scoreboard p {
+  color: var(--soft-text);
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.round-info { margin: 39px 0 0; }
+.choice-result { margin: 25px 0 0; }
+.choice-result + .choice-result { margin-top: 25px; }
+
+.result-message {
+  min-height: 25px;
+  margin: 12px 0 0;
+  color: var(--piano-keys);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.scoreboard {
+  margin-top: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.scoreboard p { margin: 0; font-weight: 600; }
+.scoreboard span { font-variant-numeric: tabular-nums; }
+
+.play-again {
+  margin-top: 23px;
+  padding: 11px 27px;
+  border: 1px solid rgba(255, 250, 240, .48);
+  border-radius: 999px;
+  color: var(--black-slug);
+  background: var(--piano-keys);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.play-again:hover {
+  transform: translateY(-2px);
+  background: var(--smooth-stone);
+}
+
+.play-again[hidden] { display: none; }
+
+@media (max-width: 650px) {
+  body { padding: 12px; }
+
+  .game-card {
+    min-height: min(675px, calc(100vh - 24px));
+    padding: clamp(42px, 10vh, 68px) 18px 30px;
+    border-radius: 23px;
+  }
+
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+
+  .choices {
+    width: min(360px, 100%);
+    margin-top: 38px;
+    gap: 10px;
+  }
+
+  .choice-button { width: 30%; height: 105px; }
+
+  .round-info,
+  .choice-result,
+  .scoreboard p { font-size: clamp(1.05rem, 4.5vw, 1.3rem); }
+
+  .round-info { margin-top: 30px; }
+  .choice-result { margin-top: 21px; }
+  .choice-result + .choice-result { margin-top: 20px; }
+  .scoreboard { gap: 15px; margin-top: 14px; }
+}
+
+@media (max-width: 360px) {
+  .game-card { padding-left: 12px; padding-right: 12px; }
+  .choice-button { height: 88px; }
+  .choices { margin-top: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

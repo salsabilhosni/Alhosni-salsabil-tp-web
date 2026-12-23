@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play a five-round Rock Paper Scissors game against the computer.">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="game-card">
+    <h1>Rock Paper Scissors</h1>
+
+    <section class="choices" aria-label="Choose your move">
+      <button class="choice-button" type="button" data-choice="rock" aria-label="Choose rock">
+        <img src="images/rock.png" alt="Rock character">
+      </button>
+      <button class="choice-button" type="button" data-choice="paper" aria-label="Choose paper">
+        <img src="images/paper.png" alt="Paper character">
+      </button>
+      <button class="choice-button" type="button" data-choice="scissors" aria-label="Choose scissors">
+        <img src="images/scissors.png" alt="Scissors character">
+      </button>
+    </section>
+
+    <p class="round-info" id="round-info">Round 1 of 5</p>
+    <p class="choice-result" id="player-choice">You chose:</p>
+    <p class="choice-result" id="computer-choice">Computer chose:</p>
+    <p class="result-message" id="result" aria-live="polite"></p>
+
+    <section class="scoreboard" aria-label="Scores">
+      <p>Player Score: <span id="player-score">0</span></p>
+      <p>Computer Score: <span id="computer-score">0</span></p>
+    </section>
+
+    <button class="play-again" id="play-again" type="button" hidden>Play Again</button>
+  </main>
+</body>
+</html>
