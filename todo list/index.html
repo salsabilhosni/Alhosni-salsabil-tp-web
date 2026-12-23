@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf4">
+  <meta name="description" content="Duckyy — a cheerful, simple task planner.">
+  <title>Duckyy — Plan, do, smile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="planner-card" aria-labelledby="page-title">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Duckyy home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img" focusable="false">
+              <path class="duck-water" d="M8 49c8-5 14 5 22 0s14 5 22 0" />
+              <path class="duck-body" d="M15 35c0-10 8-18 19-18 9 0 16 5 18 13l6 3c2 1 2 4 0 5l-7 3c-3 7-10 11-19 11-10 0-17-6-17-17Z" />
+              <path class="duck-wing" d="M24 35c3-5 11-7 17-3-2 7-9 11-16 9" />
+              <path class="duck-beak" d="m51 29 9 3-9 4" />
+              <circle class="duck-eye" cx="43" cy="25" r="2.2" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="eyebrow">PLAN · DO · SMILE</span>
+            <span class="brand-name">Duckyy<span class="brand-dot">.</span></span>
+          </span>
+        </a>
+
+        <label class="search-box" for="search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="search-input" type="search" placeholder="Search your tasks..." autocomplete="off">
+        </label>
+      </header>
+
+      <section class="task-composer" aria-labelledby="composer-title">
+        <div class="composer-heading">
+          <div>
+            <p class="section-kicker">A LITTLE PLAN GOES A LONG WAY</p>
+            <h2 id="composer-title">Add a new task</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✦</span>
+        </div>
+
+        <form id="task-form">
+          <label class="visually-hidden" for="task-input">Task description</label>
+          <input id="task-input" class="task-entry" type="text" placeholder="e.g. Finish my project..." maxlength="120" autocomplete="off" required>
+          <div class="composer-controls">
+            <div class="field-group">
+              <label for="task-date">Date</label>
+              <input id="task-date" type="date">
+            </div>
+            <div class="field-group priority-field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <button class="add-button" id="add-btn" type="submit">
+              <span aria-hidden="true">＋</span> Add task
+            </button>
+          </div>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-title">
+        <div class="tasks-heading">
+          <div>
+            <p class="section-kicker">ONE STEP AT A TIME</p>
+            <h2 id="tasks-title">Your tasks</h2>
+            <p class="section-description">A clear mind starts with a little list.</p>
+          </div>
+          <div class="task-count"><span id="total">0</span> <span id="task-count-label">tasks</span></div>
+        </div>
+
+        <div class="task-toolbar">
+          <div id="filters" class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <div class="stats" aria-live="polite">
+            <span><strong id="remaining">0</strong> left</span>
+            <span class="stats-divider" aria-hidden="true">·</span>
+            <span><strong id="completed">0</strong> done</span>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Your task list"></ul>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-duck" aria-hidden="true">🦆</span>
+          <p id="empty-message">No tasks yet. Add your first little plan!</p>
+          <span class="empty-hint">Quack, quack — you've got this.</span>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p class="save-note"><span class="save-dot" aria-hidden="true"></span> Saved automatically on this device</p>
+        <button id="clear-completed" class="clear-button" type="button" hidden>Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="outside-note">Made with sunshine &amp; a little ducky <span aria-hidden="true">☀</span></p>
+  </main>
+</body>
+</html>
