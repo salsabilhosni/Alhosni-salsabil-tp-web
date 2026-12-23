@@ -1,11 +1,9 @@
-/* Base Styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-
 :root {
     --primary-color: #6c5ce7;
     --secondary-color: #a29bfe;
@@ -19,7 +17,6 @@
     --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
     --transition: all 0.3s ease;
 }
-
 body {
     background-color: #f9f9f9;
     background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
@@ -29,7 +26,6 @@ body {
     align-items: center;
     padding: 20px;
 }
-
 .container {
     width: 100%;
     max-width: 500px;
@@ -42,8 +38,6 @@ h1 {
     font-weight: 700;
     font-size: 2.5rem;
 }
-
-/* Copyright Footer */
 .copyright-footer {
     margin-top: 20px;
     text-align: center;
@@ -57,7 +51,6 @@ h1 {
     text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
 }
 
-/* Converter Styles */
 .converter-container {
     background-color: white;
     border-radius: 12px;
@@ -70,7 +63,6 @@ h1 {
     background-color: var(--primary-color);
     color: white;
 }
-
 .converter-header select {
     width: 100%;
     padding: 12px;
@@ -99,13 +91,11 @@ h1 {
     flex-direction: column;
     gap: 20px;
 }
-
 .input-group {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-
 .input-group input,
 .input-group select {
     padding: 12px;
@@ -115,26 +105,22 @@ h1 {
     width: 100%;
     transition: var(--transition);
 }
-
 .input-group input:focus,
 .input-group select:focus {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
 }
-
 .input-group input[readonly] {
     background-color: #f8f9fa;
     cursor: not-allowed;
 }
-
 .swap-btn {
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 10px 0;
 }
-
 .swap-btn button {
     background-color: var(--light-color);
     border: none;
@@ -148,19 +134,16 @@ h1 {
     transition: var(--transition);
     color: var(--dark-color);
 }
-
 .swap-btn button:hover {
     background-color: var(--primary-color);
     color: white;
     transform: rotate(180deg);
 }
-
 .converter-footer {
     padding: 20px;
     display: flex;
     gap: 10px;
 }
-
 .converter-footer button {
     flex: 1;
     padding: 12px;
@@ -176,11 +159,9 @@ h1 {
     background-color: var(--primary-color);
     color: white;
 }
-
 #convert-btn:hover {
     background-color: #5549d9;
 }
-
 #reset-btn {
     background-color: var(--light-color);
     color: var(--dark-color);
@@ -189,8 +170,6 @@ h1 {
 #reset-btn:hover {
     background-color: #e9ecef;
 }
-
-/* Toast Notification */
 .toast {
     position: fixed;
     bottom: 20px;
@@ -229,8 +208,6 @@ h1 {
 .toast.info {
     background-color: var(--info-color);
 }
-
-/* Responsive Design */
 @media (min-width: 768px) {
     .converter-body {
         flex-direction: row;
