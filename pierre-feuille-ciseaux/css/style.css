@@ -1,6 +1,3 @@
-/* Warm palette inspired by the supplied colour reference:
-   Smooth Stone · Screed Grey · Piano Keys · Topaz Mountain · Black Slug
-*/
 :root {
   --smooth-stone: #c9c1b5;
   --screed-grey: #998d8b;
@@ -84,7 +81,6 @@ h1 {
   cursor: pointer;
   transition: transform .18s ease, background-color .18s ease, opacity .18s ease;
 }
-
 .choice-button img {
   display: block;
   width: 100%;
@@ -113,7 +109,6 @@ h1 {
   cursor: not-allowed;
   opacity: .5;
 }
-
 .round-info,
 .choice-result,
 .scoreboard p {
