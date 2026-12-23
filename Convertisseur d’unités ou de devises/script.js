@@ -1,4 +1,4 @@
-// Global variables
+
 const converterType = document.getElementById("converter-type");
 const inputValue = document.getElementById("input-value");
 const inputUnit = document.getElementById("input-unit");
@@ -8,8 +8,6 @@ const swapUnitsBtn = document.getElementById("swap-units");
 const convertBtn = document.getElementById("convert-btn");
 const resetBtn = document.getElementById("reset-btn");
 const toast = document.getElementById("toast");
-
-// Define which unit types can have negative values
 const allowsNegativeValues = {
   temperature: true,
   length: true,
@@ -20,8 +18,6 @@ const allowsNegativeValues = {
   mass: false,
   data: false,
 };
-
-// Unit conversion data
 const unitData = {
   area: {
     units: [
@@ -58,16 +54,12 @@ const unitData = {
       { name: "Fahrenheit (°F)", value: "f" },
       { name: "Kelvin (K)", value: "k" },
     ],
-    // Special conversion functions for temperature
     convert: function (value, fromUnit, toUnit) {
       try {
         if (isNaN(value)) {
           throw new Error("Invalid temperature value");
         }
-
         let result;
-
-        // Convert to Celsius first
         let celsius;
         if (fromUnit === "c") {
           celsius = value;
@@ -78,8 +70,6 @@ const unitData = {
         } else {
           throw new Error("Invalid temperature unit: " + fromUnit);
         }
-
-        // Convert from Celsius to target unit
         if (toUnit === "c") {
           result = celsius;
         } else if (toUnit === "f") {
@@ -89,13 +79,11 @@ const unitData = {
         } else {
           throw new Error("Invalid temperature unit: " + toUnit);
         }
-
         if (!isFinite(result) || isNaN(result)) {
           throw new Error(
             "Temperature conversion resulted in an invalid value"
           );
         }
-
         return result;
       } catch (error) {
         console.error("Temperature conversion error:", error);
@@ -175,8 +163,6 @@ const unitData = {
     ],
   },
 };
-
-// Initialize the app
 function initApp() {
   // Add event listeners
   converterType.addEventListener("change", updateUnitOptions);
@@ -186,12 +172,8 @@ function initApp() {
   inputUnit.addEventListener("change", validateUnitSelection);
   outputUnit.addEventListener("change", validateUnitSelection);
   inputValue.addEventListener("input", validateInput);
-
-  // Initialize units for default converter type
   updateUnitOptions();
 }
-
-// Validate input value based on converter type
 function validateInput() {
   const type = converterType.value;
   const value = parseFloat(inputValue.value);
@@ -201,17 +183,11 @@ function validateInput() {
     showToast("Negative values are not allowed for " + type, "warning");
   }
 }
-
-// Update unit options based on selected converter type
 function updateUnitOptions() {
   const type = converterType.value;
   const units = unitData[type].units;
-
-  // Clear previous options
   inputUnit.innerHTML = "";
   outputUnit.innerHTML = "";
-
-  // Add new options
   units.forEach((unit, index) => {
     const inputOption = document.createElement("option");
     inputOption.value = unit.value;
@@ -222,8 +198,6 @@ function updateUnitOptions() {
     outputOption.value = unit.value;
     outputOption.textContent = unit.name;
     outputUnit.appendChild(outputOption);
-
-    // Set default selections (different units)
     if (index === 0) {
       inputOption.selected = true;
     }
@@ -231,16 +205,10 @@ function updateUnitOptions() {
       outputOption.selected = true;
     }
   });
-
-  // Clear input and output values
   inputValue.value = "";
   outputValue.value = "";
-
-  // Set the input field's min attribute based on the converter type
   updateNegativeValueConstraint();
 }
-
-// Update the input field's ability to accept negative values based on the converter type
 function updateNegativeValueConstraint() {
   const type = converterType.value;
 
@@ -252,23 +220,17 @@ function updateNegativeValueConstraint() {
     inputValue.setAttribute("min", "0");
   }
 }
-
-// Swap input and output units
 function swapUnits() {
   const tempUnit = inputUnit.value;
   inputUnit.value = outputUnit.value;
   outputUnit.value = tempUnit;
 
-  // If there's a value, convert it after swapping
   if (inputValue.value) {
     convertUnits();
   }
-
-  // Show toast notification
   showToast("Units swapped!", "info");
 }
 
-// Convert units
 function convertUnits() {
   try {
     // Validate input
@@ -276,32 +238,22 @@ function convertUnits() {
       showToast("Please enter a value to convert", "error");
       return;
     }
-
-    // Check for same unit conversion
     if (inputUnit.value === outputUnit.value) {
       showToast("Cannot convert to the same unit", "warning");
       return;
     }
-
     const type = converterType.value;
     const value = parseFloat(inputValue.value);
-
-    // Check if input is a valid number
     if (isNaN(value)) {
       showToast("Please enter a valid number", "error");
       return;
     }
-
     const fromUnit = inputUnit.value;
     const toUnit = outputUnit.value;
-
     let result;
-
-    // Special case for temperature
     if (type === "temperature") {
       result = unitData.temperature.convert(value, fromUnit, toUnit);
     } else {
-      // Validate that the units exist in our data
       const fromUnitData = unitData[type].units.find(
         (u) => u.value === fromUnit
       );
@@ -311,26 +263,19 @@ function convertUnits() {
         showToast("Invalid unit selection", "error");
         return;
       }
-
       const fromFactor = fromUnitData.factor;
       const toFactor = toUnitData.factor;
-
-      // Check for division by zero
       if (toFactor === 0) {
         showToast("Cannot convert to this unit", "error");
         return;
       }
-
       result = (value * fromFactor) / toFactor;
     }
-
-    // Check if result is valid
     if (isNaN(result) || !isFinite(result)) {
       showToast("Conversion resulted in an invalid value", "error");
       return;
     }
 
-    // Format the result
     outputValue.value = formatResult(result);
 
     // Show success toast
@@ -340,8 +285,6 @@ function convertUnits() {
     showToast("An error occurred during conversion", "error");
   }
 }
-
-// Format result based on size
 function formatResult(value) {
   try {
     if (value === 0) {
@@ -351,14 +294,9 @@ function formatResult(value) {
     if (!isFinite(value) || isNaN(value)) {
       throw new Error("Invalid result value");
     }
-
-    // For very small or very large numbers, use exponential notation
     if (Math.abs(value) < 0.000001 || Math.abs(value) > 1e9) {
       return value.toExponential(6);
     }
-
-    // For regular numbers, fix to appropriate decimal places
-    // Use different precision based on the magnitude
     if (Math.abs(value) < 0.01) {
       return parseFloat(value.toFixed(8));
     } else if (Math.abs(value) < 1) {
@@ -374,24 +312,19 @@ function formatResult(value) {
   }
 }
 
-// Reset the form
 function resetForm() {
   inputValue.value = "";
   outputValue.value = "";
 
-  // Reset to default units
   updateUnitOptions();
 
-  // Show toast notification
   showToast("Form reset!", "info");
 }
 
-// Validate that input and output units are different
 function validateUnitSelection() {
   if (inputUnit.value === outputUnit.value) {
     showToast("Please select different units", "warning");
 
-    // If there are more than 2 options, select a different one
     const options = inputUnit.options;
     if (options.length > 2) {
       for (let i = 0; i < options.length; i++) {
@@ -404,14 +337,10 @@ function validateUnitSelection() {
   }
 }
 
-// Show toast notification
 function showToast(message, type = "info") {
-  // Clear any existing timeouts
   if (toast.timeoutId) {
     clearTimeout(toast.timeoutId);
   }
-
-  // Set message and type
   let icon = "";
   switch (type) {
     case "success":
@@ -428,11 +357,8 @@ function showToast(message, type = "info") {
       icon = '<i class="fas fa-info-circle"></i>';
       break;
   }
-
   toast.innerHTML = icon + " " + message;
   toast.className = "toast " + type + " show";
-
-  // Hide after 3 seconds
   toast.timeoutId = setTimeout(() => {
     toast.className = toast.className.replace("show", "");
   }, 3000);
